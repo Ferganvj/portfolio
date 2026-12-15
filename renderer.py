@@ -55,7 +55,7 @@ def build_portfolio_html(owner, about, experience, projects, skills):
   }
 
   #app {
-    width: 100%; height: 100vh;
+    width: 100%; height: 100vh; height: 100dvh;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -140,13 +140,18 @@ def build_portfolio_html(owner, about, experience, projects, skills):
   }
   .s-divider { border: none; border-top: 1px solid #2a2a2a; margin-bottom: 22px; }
   .s-body {
-    max-height: calc(100vh - 210px);
+    max-height: calc(100vh - 210px); max-height: calc(100dvh - 210px);
     overflow-y: auto; padding-right: 6px;
     line-height: 1.85;
   }
   .s-body::-webkit-scrollbar { width: 3px; }
   .s-body::-webkit-scrollbar-thumb { background: #333333; }
-  .s-footer { margin-top: 18px; font-size: 11px; color: #505050; letter-spacing: 2px; }
+  .s-back {
+    margin-top: 6px; padding: 12px 12px 12px 0;
+    background: none; border: none; cursor: pointer;
+    font: inherit; font-size: 11px; color: #888888; letter-spacing: 2px;
+  }
+  .s-back:hover, .s-back:focus-visible { color: #f0f0f0; }
 
   /* About */
   .about-p { color: #c8c8c8; font-size: 13px; line-height: 1.95; }
@@ -192,7 +197,13 @@ def build_portfolio_html(owner, about, experience, projects, skills):
   /* Contact */
   .ct-row   { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; }
   .ct-label { color: #888888; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; min-width: 96px; }
-  .ct-value { color: #c8c8c8; font-size: 13px; }
+  .ct-value {
+    color: #c8c8c8; font-size: 13px;
+    text-decoration: underline; text-decoration-color: #505050; text-underline-offset: 4px;
+    overflow-wrap: anywhere;
+    -webkit-user-select: text; user-select: text;
+  }
+  .ct-value:hover, .ct-value:focus-visible { color: #a09060; }
 
 </style>
 </head>
@@ -282,8 +293,13 @@ function renderSection() {
       <div class="s-header">// ${e(name)}</div>
       <hr class="s-divider">
       <div class="s-body">${getContent(name)}</div>
-      <div class="s-footer">[esc] back to menu</div>
+      <button type="button" class="s-back">◂ [esc] back to menu</button>
     </div>`;
+  app.querySelector('.s-back').addEventListener('click', () => transition('menu'));
+}
+
+function contactHref(kind, value) {
+  return kind === 'email' ? `mailto:${value}` : `https://${value}`;
 }
 
 function getContent(name) {
@@ -324,7 +340,7 @@ function getContent(name) {
       return Object.entries(DATA.owner.contact).map(([k, v]) => `
         <div class="ct-row">
           <span class="ct-label">${e(k)}</span>
-          <span class="ct-value">${e(v)}</span>
+          <a class="ct-value" href="${e(contactHref(k, v))}" target="_blank" rel="noopener">${e(v)}</a>
         </div>`).join('');
 
     default: return '';
