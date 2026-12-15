@@ -2,9 +2,15 @@
 # PORTFOLIO CONTENT — edit this file to update your portfolio
 # =============================================================================
 
+# Used for the browser tab, search results and link previews
+SITE = {
+    "url":         "https://ferganvj.github.io/portfolio/",
+    "description": "iot, ml pipelines and cloud infrastructure in industry 4.0 environments.",
+}
+
 OWNER = {
     "name": "fergan van jaarsveld",
-    "title": "data & iot",
+    "title": "iot & platform engineer",
     "location": "cape town, za // remote",
     "contact": {
         "email":    "ferganvanj@gmail.com",
@@ -52,6 +58,7 @@ EXPERIENCE = [
     },
 ]
 
+# "url" is optional: projects without one show no code link
 PROJECTS = [
     {
         "name":        "deepfake-detection-system",
@@ -92,7 +99,8 @@ PROJECTS = [
         ),
     },
     {
-        "name":        "muliti-robot-path-finding",
+        "name":        "multi-robot-path-finding",
+        "url":         "https://github.com/Ferganvj/pathfinding-problem",
         "description": "conflict based search for finding optimal robot paths",
         "tech":        ["python", "graph theory", "heuristic search", "conflict based search"],
         "detail": (
@@ -114,6 +122,7 @@ PROJECTS = [
     },
     {
         "name":        "terminal-kit",
+        "url":         "https://github.com/Ferganvj/terminal-kit",
         "description": "a shell that feels good",
         "tech":        ["shell"],
         "detail": (
@@ -122,6 +131,7 @@ PROJECTS = [
     },
     {
         "name":        "female-health-risk-model",
+        "url":         "https://github.com/Ferganvj/female-health-risk-model",
         "description": "a reproducible python pipeline for analyzing miscarriage risk and "
                         "menstrual irregularity in women aged 24–32 using nhanes public health data.",
         "tech":        ["python", "logistic regression", "random forest", "xgboost"],
@@ -134,6 +144,7 @@ PROJECTS = [
     },
     {
         "name":        "ai-assistant",
+        "url":         "https://github.com/Ferganvj/llm-triager",
         "description": "a dual-purpose engineering toolkit combining a locally-hosted llm coding "
                         "assistant with a real-time log processing and anomaly detection pipeline.",
         "tech":        ["python", "llm", "log processing", "anomaly detection"],
