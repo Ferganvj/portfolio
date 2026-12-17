@@ -29,6 +29,20 @@ ABOUT = (
 
 EXPERIENCE = [
     {
+        "role":    "implementation & platform engineer",
+        "company": "stone three digital",
+        "period":  "2026 — present",
+        "highlights": [
+            "commission, deploy and support the edge servers behind machine-vision sensors used in mining.",
+            "(production support) support sensor systems at mine sites in several countries, including overnight standby.",
+            "(commissioning) commissioned a particle-size sensor server in seven working days with the it operations team and site staff, covering configuration, deployment, opc ua and analytics integration.",
+            "(incident recovery) restored a process control server during overnight standby, then documented the recovery procedure for future use.",
+            "(data reliability) traced and fixed a sensor data issue without a restart or configuration change.",
+            "(deployments) merged more than 40 configuration and deployment changes through gitlab ci/cd, and deployed and verified an upgrade on a production server running 33 container modules.",
+            "(tools) linux, docker, azure iot edge, azure iot hub, azure arc, gitlab ci/cd, opc ua, redis, azure application insights, ansible, python, bash.",
+        ],
+    },
+    {
         "role":    "customer success engineer / platform engineer",
         "company": "dataprophet",
         "period":  "2022 — 2026",
@@ -54,6 +68,15 @@ EXPERIENCE = [
             "(in-house tools, elk stack) built and optimized monitoring dashboards for machine-generated time-series data, improving clarity and operational usability.",
             "contributed to technical documentation and knowledge sharing.",
             "collaborated with cross-functional teams, discussing roadblocks and fostering an environment of continuous learning.",
+        ],
+    },
+    {
+        "role":    "computer science assistant tutor (cos101)",
+        "company": "university of the western cape",
+        "period":  "feb — apr 2022",
+        "highlights": [
+            "supported first-year computer science students through interactive coding activities that reinforced their coursework.",
+            "marked assessments while completing a b.sc honours in computer science.",
         ],
     },
 ]
@@ -163,8 +186,10 @@ PROJECTS = [
 
 SKILLS = {
     "languages":        ["python", "postgresql", "bash"],
-    "data":             ["pandas", "numpy"],
-    "infrastructure":   ["linux", "docker", "ci/cd", "saltstack"],
-    "observability":    ["grafana", "prometheus", "elk stack"],
+    "edge & iot":       ["mqtt", "opc ua / da", "azure iot edge"],
+    "data":             ["kafka", "redis", "pandas", "numpy"],
+    "infrastructure":   ["linux", "docker", "azure", "aws", "nginx", "saltstack", "ansible", "terraform"],
+    "ci/cd":            ["gitlab ci/cd", "github actions"],
+    "observability":    ["grafana", "prometheus", "opentelemetry", "elk stack"],
     "machine learning": ["pytorch", "scikit-learn"],
 }
